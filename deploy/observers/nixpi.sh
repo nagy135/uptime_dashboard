@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -u
-printf 'ready 4392c48db7e66f8d\n'
+printf 'ready 28b6c03905ca3ed3\n'
 ( result=$(curl --silent --output /dev/null --connect-timeout 3 --max-time 7 --noproxy '*' --resolve 'bread.infiniter.tech:443:127.0.0.1' --write-out '%{http_code}\t%{time_total}' 'https://bread.infiniter.tech/' 2>/dev/null); printf '0\thttp\t%s\n' "$result" ) &
 ( result=$(docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' -- 'bread-comparison-app-1' 2>/dev/null) || result=unknown; printf '0\truntime\t%s\n' "$result" ) &
 ( result=$(curl --silent --output /dev/null --connect-timeout 3 --max-time 7 --noproxy '*' --resolve 'conversation.infiniter.tech:443:127.0.0.1' --write-out '%{http_code}\t%{time_total}' 'https://conversation.infiniter.tech/' 2>/dev/null); printf '1\thttp\t%s\n' "$result" ) &
@@ -23,8 +23,6 @@ printf 'ready 4392c48db7e66f8d\n'
 ( result=$(systemctl show --property=ActiveState --value -- 'agent-office.service' 2>/dev/null) || result=unknown; printf '10\truntime\t%s\n' "$result" ) &
 ( result=$(curl --silent --output /dev/null --connect-timeout 3 --max-time 7 --noproxy '*' --resolve 'omw.infiniter.tech:443:127.0.0.1' --write-out '%{http_code}\t%{time_total}' 'https://omw.infiniter.tech/api/health' 2>/dev/null); printf '11\thttp\t%s\n' "$result" ) &
 ( result=$(docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' -- 'onmyway-app-1' 2>/dev/null) || result=unknown; printf '11\truntime\t%s\n' "$result" ) &
-( result=$(curl --silent --output /dev/null --connect-timeout 3 --max-time 7 --noproxy '*' --resolve 'pi-status.infiniter.tech:443:127.0.0.1' --write-out '%{http_code}\t%{time_total}' 'https://pi-status.infiniter.tech/' 2>/dev/null); printf '12\thttp\t%s\n' "$result" ) &
-( result=$(systemctl show --property=ActiveState --value -- 'grafana.service' 2>/dev/null) || result=unknown; printf '12\truntime\t%s\n' "$result" ) &
 ( result=$(curl --silent --output /dev/null --connect-timeout 3 --max-time 7 --noproxy '*' --resolve 'recipes.infiniter.tech:443:127.0.0.1' --write-out '%{http_code}\t%{time_total}' 'https://recipes.infiniter.tech/' 2>/dev/null); printf '13\thttp\t%s\n' "$result" ) &
 ( result=$(curl --silent --output /dev/null --connect-timeout 3 --max-time 7 --noproxy '*' --resolve 'relay.infiniter.tech:443:127.0.0.1' --write-out '%{http_code}\t%{time_total}' 'https://relay.infiniter.tech/' 2>/dev/null); printf '14\thttp\t%s\n' "$result" ) &
 ( result=$(docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' -- 'file-relay-relay-1' 2>/dev/null) || result=unknown; printf '14\truntime\t%s\n' "$result" ) &
@@ -43,10 +41,8 @@ printf 'ready 4392c48db7e66f8d\n'
 ( result=$(systemctl show --property=ActiveState --value -- 'docker.service' 2>/dev/null) || result=unknown; printf '23\truntime\t%s\n' "$result" ) &
 ( result=$(systemctl show --property=ActiveState --value -- 'postgresql.service' 2>/dev/null) || result=unknown; printf '24\truntime\t%s\n' "$result" ) &
 ( result=$(systemctl show --property=ActiveState --value -- 'redis-nextcloud.service' 2>/dev/null) || result=unknown; printf '25\truntime\t%s\n' "$result" ) &
-( result=$(systemctl show --property=ActiveState --value -- 'prometheus.service' 2>/dev/null) || result=unknown; printf '26\truntime\t%s\n' "$result" ) &
-( result=$(systemctl show --property=ActiveState --value -- 'prometheus-node-exporter.service' 2>/dev/null) || result=unknown; printf '27\truntime\t%s\n' "$result" ) &
-( result=$(curl --silent --output /dev/null --connect-timeout 3 --max-time 7 --noproxy '*' --resolve '127.0.0.1:8787:127.0.0.1' --write-out '%{http_code}\t%{time_total}' 'http://127.0.0.1:8787/health' 2>/dev/null); printf '28\thttp\t%s\n' "$result" ) &
-( result=$(docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' -- 'audio-notifications-server-1' 2>/dev/null) || result=unknown; printf '28\truntime\t%s\n' "$result" ) &
-( result=$(docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' -- 'audio-notifications-kokoro-1' 2>/dev/null) || result=unknown; printf '29\truntime\t%s\n' "$result" ) &
-( result=$(docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' -- 'fitness-ai-experiment' 2>/dev/null) || result=unknown; printf '30\truntime\t%s\n' "$result" ) &
+( result=$(curl --silent --output /dev/null --connect-timeout 3 --max-time 7 --noproxy '*' --resolve '127.0.0.1:8787:127.0.0.1' --write-out '%{http_code}\t%{time_total}' 'http://127.0.0.1:8787/health' 2>/dev/null); printf '26\thttp\t%s\n' "$result" ) &
+( result=$(docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' -- 'audio-notifications-server-1' 2>/dev/null) || result=unknown; printf '26\truntime\t%s\n' "$result" ) &
+( result=$(docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' -- 'audio-notifications-kokoro-1' 2>/dev/null) || result=unknown; printf '27\truntime\t%s\n' "$result" ) &
+( result=$(docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' -- 'fitness-ai-experiment' 2>/dev/null) || result=unknown; printf '28\truntime\t%s\n' "$result" ) &
 wait

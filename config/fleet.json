@@ -513,6 +513,7 @@
         {
           "id": "nixpi/pi-status.infiniter.tech",
           "name": "Pi system metrics",
+          "disabled": true,
           "kind": "application",
           "url": "https://pi-status.infiniter.tech/",
           "domain": "pi-status.infiniter.tech",
@@ -645,26 +646,6 @@
           "name": "Nextcloud Redis",
           "kind": "service",
           "runtime": { "type": "systemd", "name": "redis-nextcloud.service", "label": "systemd" },
-          "protected": false,
-          "publicCheck": false
-        },
-        {
-          "id": "nixpi/service/prometheus",
-          "name": "Prometheus",
-          "kind": "service",
-          "runtime": { "type": "systemd", "name": "prometheus.service", "label": "systemd" },
-          "protected": false,
-          "publicCheck": false
-        },
-        {
-          "id": "nixpi/service/prometheus-node-exporter",
-          "name": "Prometheus node exporter",
-          "kind": "service",
-          "runtime": {
-            "type": "systemd",
-            "name": "prometheus-node-exporter.service",
-            "label": "systemd"
-          },
           "protected": false,
           "publicCheck": false
         },
